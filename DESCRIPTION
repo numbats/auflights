@@ -1,7 +1,7 @@
 Package: auflights
 Type: Package
 Title: Australian Aviation Data for Teaching
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
    person("Tina", "Rashid Jafari",
            email = "tina.rashidjafari@gmail.com",
@@ -16,10 +16,10 @@ License: GPL-3
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.0.0)
-RoxygenNote: 7.3.2
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/Tinarj/auflights, https://tinarj.github.io/auflights/
 BugReports: https://github.com/Tinarj/auflights/issues
 Suggests: 
     dplyr, 
     janitor
+Config/roxygen2/version: 8.1.1
