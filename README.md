@@ -1,43 +1,29 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-### *Australian aviation activity & economic indicators*
+## auflights
 
-**auflights** is an R *data package* containing a collection of
-Australian aviation datasets, including domestic routes, international
-airline activity, air fares, CPI, and exchange rates. It is designed for
-**teaching**, **exploratory analysis** and **visualisation**.
-
-------------------------------------------------------------------------
+Australian aviation data for teaching, exploratory analysis and
+visualisation. The package contains four historical datasets derived
+from BITRE workbooks.
 
 ## Installation
 
 ``` r
-# install directly from GitHub:
 remotes::install_github("Tinarj/auflights")
+library(auflights)
 ```
-
-------------------------------------------------------------------------
 
 ## Included datasets
 
-The package provides the following cleaned & documented datasets:
+| Dataset | Description | Rows × columns (cleaned CSV) | Period |
+|----|----|----|----|
+| `au_dom_routes` | Monthly top domestic city-pair traffic, both directions combined | 8,595 × 9 | Jan 2016–Sep 2025 |
+| `au_int_airlines` | Monthly international traffic by airline and country of service | 11,179 × 9 | Jan 2016–Aug 2025 |
+| `au_int_citypairs` | International scheduled flights and seat capacity by airline, route and city pair | 56,278 × 14 | Jan 2016–Aug 2025 |
+| `au_int_routes` | International city-pair passenger movements | 18,850 × 7 | Jan 2016–Aug 2025 |
 
-| Dataset | Description |
-|----|----|
-| **au_dom_routes** | Monthly domestic city-pair flights, seats, and passengers (2016–2025) from BITRE. |
-| **au_int_airlines** | Monthly international flights & passengers inbound/outbound by city-pair and airline (2016–2025). |
-| **au_int_routes** | Disaggregated international city-pair routing from BITRE. |
-| **airfares_domestic** | Domestic airfare indices (business & economy). |
-| **cpi** | Consumer Price Index (ABS). |
-| **exchange_rates** | RBA exchange rate historical series. |
-
-Raw Excel files are stored in `data-raw/original/`, and cleaned `.rda`
-files are stored in `data/`.
-
-------------------------------------------------------------------------
-
-## Example: domestic route analysis
+## Example
 
 ``` r
 library(auflights)
@@ -45,24 +31,23 @@ library(dplyr)
 library(ggplot2)
 
 au_dom_routes |>
-  filter(origin_city == "Sydney", year >= 2019) |>
-  group_by(year) |>
-  summarise(passengers = sum(n_passengers, na.rm = TRUE)) |>
-  ggplot(aes(year, passengers)) +
+  filter(origin_city == "Sydney" | dest_city == "Sydney", year >= 2019) |>
+  group_by(year, month) |>
+  summarise(passengers = sum(n_passengers, na.rm = TRUE), .groups = "drop") |>
+  mutate(date = as.Date(sprintf("%04d-%02d-01", year, month))) |>
+  ggplot(aes(date, passengers)) +
   geom_line() +
-  labs(title = "Sydney outbound passengers (2019–2025)") +
-  scale_y_continuous(labels = scales::label_comma()) +
-  theme_bw() +
-  theme(aspect.ratio = 1)
+  labs(title = "Reported passenger movements on top Sydney routes",
+       x = NULL, y = "Passengers")
 ```
-
-<img src="man/figures/README-unnamed-chunk-2-1.png" width="100%" />
-
-------------------------------------------------------------------------
 
 ## Example: international inbound passengers by country
 
 ``` r
+library(auflights)
+library(dplyr)
+library(ggplot2)
+
 in_passengers <- au_int_airlines |>
   group_by(country) |>
   summarise(inbound = sum(n_passengers_in, na.rm = TRUE)) |>
@@ -84,20 +69,12 @@ kableExtra::kable(in_passengers)
 | Japan                |  5528996 |
 | Thailand             |  5424765 |
 
-## Data sources
+## Reproducibility and updates
 
-- **BITRE – Bureau of Infrastructure and Transport Research Economics**
-  Domestic & International Airline Activity <https://www.bitre.gov.au>
-
-- **ABS – Australian Bureau of Statistics** CPI indices
-  <https://www.abs.gov.au>
-
-- **Reserve Bank of Australia (RBA)** Exchange rates (F11 series)
-  <https://www.rba.gov.au/statistics/>
-
-All data is public and reproducible.
-
-------------------------------------------------------------------------
+Original workbooks are in `data-raw/original/`, cleaning scripts and CSV
+snapshots in `data-raw/`, and bundled R data in `data/`. The package is
+a fixed teaching snapshot, not a live API. New releases can be obtained
+from [BITRE](https://www.bitre.gov.au/).
 
 ## Contributions
 
