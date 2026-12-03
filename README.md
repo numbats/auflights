@@ -10,7 +10,7 @@ from BITRE workbooks.
 ## Installation
 
 ``` r
-remotes::install_github("Tinarj/auflights")
+remotes::install_github("numbats/auflights")
 library(auflights)
 ```
 
