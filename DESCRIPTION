@@ -1,29 +1,33 @@
 Package: auflights
 Type: Package
-Title: Australian Aviation Data for Teaching
+Title: Australian Aviation Data for Teaching and Research
 Version: 0.1.1
-Authors@R: c(
-   person("Tina", "Rashid Jafari",
+Authors@R: 
+    person("Tina", "Rashid Jafari",
            email = "tina.rashidjafari@gmail.com",
            role = c("aut", "cre"),
-           comment = c(ORCID = "https://orcid.org/0009-0008-3605-5341")))
-Description: auflights is an R data package of Australian aviation activity
-    before, during and after COVID-19. It brings together monthly domestic and
-    international route data, airport traffic, air fare indices, CPI, exchange
-    rates and air-distance tables so that students and researchers can explore
-    how travel patterns and costs have changed from roughly 2016–2025.
+           comment = c(ORCID = "0009-0008-3605-5341"))
+Description: Provides tidy datasets of Australian domestic and international
+    aviation activity from 2016 to 2025, sourced from the Bureau of
+    Infrastructure and Transport Research Economics (BITRE). The datasets
+    include monthly passenger movements, flights, seat capacity, domestic
+    route distances, international airline activity and city-pair traffic.
+    Designed to support teaching and reproducible research in data
+    manipulation, exploratory data analysis, data visualisation, time series
+    analysis and aviation economics.
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-Depends: R (>= 4.0.0)
+Depends:
+    R (>= 4.1.0)
 Roxygen: list(markdown = TRUE)
-URL: https://github.com/Tinarj/auflights, https://tinarj.github.io/auflights/
-BugReports: https://github.com/Tinarj/auflights/issues
-Suggests: 
+URL: https://github.com/numbats/auflights,
+    https://numbats.github.io/auflights/
+BugReports: https://github.com/numbats/auflights/issues
+Suggests:
     dplyr,
     forcats,
     ggplot2,
-    janitor,
     knitr,
     lubridate,
     quarto,
