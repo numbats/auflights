@@ -20,6 +20,15 @@ Roxygen: list(markdown = TRUE)
 URL: https://github.com/Tinarj/auflights, https://tinarj.github.io/auflights/
 BugReports: https://github.com/Tinarj/auflights/issues
 Suggests: 
-    dplyr, 
-    janitor
+    dplyr,
+    forcats,
+    ggplot2,
+    janitor,
+    knitr,
+    lubridate,
+    quarto,
+    scales,
+    tibble,
+    tidyr
+VignetteBuilder: quarto
 Config/roxygen2/version: 8.1.1

@@ -17,13 +17,16 @@ Australia.}
 \item{n_flights_out}{Number of flights outbound from Australia in the
 month.}
 \item{n_passengers_out}{Passengers carried outbound from Australia.}
+\item{n_seats_out}{Total number of available seats on outbound flights
+from Australia in the month.}
 \item{year}{Calendar year.}
 \item{month}{Calendar month (1–12).}
 }
 }
 \source{
-Bureau of Infrastructure and Transport Research Economics (BITRE). Downloaded from
-\url{https://www.bitre.gov.au/publications/ongoing/international_airline_activity-time_series}.
+Bureau of Infrastructure and Transport Research Economics (BITRE),
+\emph{International airline activity – Time series}.
+Data downloaded from \url{https://www.bitre.gov.au/publications/ongoing/international_airline_activity-time_series}.
 }
 \usage{
 au_int_airlines
