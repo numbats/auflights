@@ -43,6 +43,11 @@ Data frame with columns:
 
   Passengers carried outbound from Australia.
 
+- n_seats_out:
+
+  Total number of available seats on outbound flights from Australia in
+  the month.
+
 - year:
 
   Calendar year.
@@ -53,8 +58,8 @@ Data frame with columns:
 
 ## Source
 
-Bureau of Infrastructure and Transport Research Economics (BITRE).
-Downloaded from
+Bureau of Infrastructure and Transport Research Economics (BITRE),
+*International airline activity – Time series*. Data downloaded from
 <https://www.bitre.gov.au/publications/ongoing/international_airline_activity-time_series>.
 
 ## Examples
