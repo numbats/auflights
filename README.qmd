@@ -1,0 +1,124 @@
+---
+format: gfm
+engine: knitr
+execute:
+  message: false
+  warning: false
+---
+
+# auflights <a href="https://numbats.github.io/auflights/"><img src="man/figures/logo.svg" align="right" height="139" alt="auflights website" /></a>
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  fig.width = 7,
+  fig.height = 5,
+  out.width = "100%",
+  message = FALSE
+)
+library(auflights)
+```
+
+**auflights** provides historical Australian domestic and international aviation data for teaching, exploratory data analysis and visualisation. The package contains four tidy datasets derived from the Bureau of Infrastructure and Transport Research Economics (BITRE), covering passenger traffic, flights, seat capacity and freight movements.
+
+## Installation
+
+Install the development version from GitHub:
+
+```{r, eval=FALSE}
+# install.packages("remotes")
+remotes::install_github("numbats/auflights")
+```
+
+```{r, eval=FALSE}
+library(auflights)
+```
+
+## Included datasets
+
+| Dataset | Description | Rows × columns | Period |
+|---|---|---|---|
+| `au_dom_routes` | Monthly traffic on selected major domestic routes, both directions combined, including route distance | `r format(nrow(au_dom_routes), big.mark = ",")` × `r ncol(au_dom_routes)` | Jan 2016–Sep 2025 |
+| `au_int_airlines` | Monthly inbound and outbound passenger, flight and seat counts by airline and country of service | `r format(nrow(au_int_airlines), big.mark = ",")` × `r ncol(au_int_airlines)` | Jan 2016–Aug 2025 |
+| `au_int_citypairs` | International scheduled flights, seat capacity and stops by airline, route, city pair and direction | `r format(nrow(au_int_citypairs), big.mark = ",")` × `r ncol(au_int_citypairs)` | Jan 2016–Aug 2025 |
+| `au_int_routes` | Monthly international city-pair passenger, freight and mail movements by direction | `r format(nrow(au_int_routes), big.mark = ",")` × `r ncol(au_int_routes)` | Jan 2016–Dec 2025 |
+
+
+
+## Exploring the data
+
+```{r packages}
+library(auflights)
+library(dplyr)
+library(ggplot2)
+
+theme_set(theme_minimal(base_size = 12) +
+  theme(aspect.ratio = 1,
+        panel.grid.minor = element_blank(),
+        plot.title.position = "plot"))
+```
+
+### Domestic aviation
+
+Monthly passenger movements across reported domestic routes illustrate seasonal variation, the disruption caused by COVID-19 and the subsequent recovery.
+
+```{r domestic-traffic}
+au_dom_routes |>
+  filter(!is.na(n_passengers)) |>
+  summarise(passengers = sum(n_passengers), .by = c(year, month)) |>
+  mutate(date = as.Date(sprintf("%04d-%02d-01", year, month))) |>
+  ggplot(aes(date, passengers / 1e6)) +
+  geom_line(colour = "#287A9B", linewidth = 0.8) +
+  labs(title = "Domestic passenger traffic",
+       x = NULL, y = "Monthly passengers (millions)")
+```
+
+[Explore Australian domestic aviation](https://numbats.github.io/auflights/articles/domestic-aviation.html) for further analysis of route rankings, seat utilisation and seasonality.
+
+
+### International aviation
+
+The international aviation datasets provide insights into passenger movements, airline activity, flight frequency, seat capacity and freight transportation. The following example uses `au_int_airlines` to identify the ten leading countries of service by total inbound passenger movements across the available period.
+
+For further examples and visualisations, see the [International aviation vignette](https://numbats.github.io/auflights/articles/international_aviation.html).
+
+
+```{r, message=FALSE}
+
+in_passengers <- au_int_airlines |>
+  group_by(country) |>
+  summarise(inbound = sum(n_passengers_in, na.rm = TRUE)) |>
+  arrange(desc(inbound)) |> 
+  slice_head(n = 10)
+kableExtra::kable(in_passengers)
+```
+
+The ten busiest international airlines in 2024 are ranked by reported inbound and outbound passenger movements combined.
+
+```{r international-airlines}
+au_int_airlines |>
+  filter(year == 2024,
+         !is.na(n_passengers_in) | !is.na(n_passengers_out)) |>
+  summarise(passengers = sum(n_passengers_in, n_passengers_out,
+                             na.rm = TRUE), .by = airline) |>
+  slice_max(passengers, n = 10, with_ties = FALSE) |>
+  ggplot(aes(passengers / 1e6, reorder(airline, passengers))) +
+  geom_col(fill = "#287A9B") +
+  labs(title = "Busiest international airlines in 2024",
+       x = "Annual passengers (millions)", y = NULL)
+```
+
+[Explore Australian international aviation](https://numbats.github.io/auflights/articles/international_aviation.html) for further analysis of regional connectivity, service patterns and freight traffic.
+
+## Data source and reproducibility
+
+Data are sourced from the [Bureau of Infrastructure and Transport Research Economics (BITRE)](https://www.bitre.gov.au/). Original workbooks, cleaning scripts and cleaned CSV snapshots are available in `data-raw/`, with bundled R datasets in `data/`.
+
+
+## Contributions
+
+Feedback, bug reports and contributions are welcome via [GitHub issues](https://github.com/numbats/auflights/issues) and [pull requests](https://github.com/numbats/auflights/pulls).

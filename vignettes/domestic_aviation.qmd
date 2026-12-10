@@ -15,7 +15,7 @@ execute:
   echo: true
   message: false
 fig-width: 8
-fig-height: 4.5
+fig-height: 6
 ---
 
 This vignette explores monthly traffic, flight frequency, seat capacity and route distance in `au_dom_routes` from **auflights**, covering January 2016 to September 2025.

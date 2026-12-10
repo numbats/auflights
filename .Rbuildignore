@@ -7,3 +7,8 @@
 ^\.github$
 ^README\.Rmd$
 ^README\.html$
+^README\.qmd$
+^vignettes/\.quarto$
+^doc$
+^Meta$
+^cran-comments\.md$
