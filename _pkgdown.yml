@@ -7,4 +7,8 @@ navbar:
   components:
     articles:
       text: Data exploration
-      href: articles/domestic-aviation.html
+      menu:
+        - text: Domestic aviation
+          href: articles/domestic_aviation.html
+        - text: International aviation
+          href: articles/international_aviation.html
