@@ -1,4 +1,10 @@
-url: https://tinarj.github.io/auflights/
+url: https://numbats.github.io/auflights/
+
 template:
   bootstrap: 5
 
+navbar:
+  components:
+    articles:
+      text: Data exploration
+      href: articles/domestic-aviation.html
