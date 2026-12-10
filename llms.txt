@@ -1,29 +1,36 @@
 # auflights
 
-## auflights
-
-Australian aviation data for teaching, exploratory analysis and
-visualisation. The package contains four historical datasets derived
-from BITRE workbooks.
+**auflights** provides historical Australian domestic and international
+aviation data for teaching, exploratory data analysis and visualisation.
+The package contains four tidy datasets derived from the Bureau of
+Infrastructure and Transport Research Economics (BITRE), covering
+passenger traffic, flights, seat capacity and freight movements.
 
 ## Installation
 
+Install the development version from GitHub:
+
 ``` r
 
+# install.packages("remotes")
 remotes::install_github("numbats/auflights")
+```
+
+``` r
+
 library(auflights)
 ```
 
 ## Included datasets
 
-| Dataset | Description | Rows × columns (cleaned CSV) | Period |
+| Dataset | Description | Rows × columns | Period |
 |----|----|----|----|
-| `au_dom_routes` | Monthly top domestic city-pair traffic, both directions combined | 8,595 × 9 | Jan 2016–Sep 2025 |
-| `au_int_airlines` | Monthly international traffic by airline and country of service | 11,179 × 9 | Jan 2016–Aug 2025 |
-| `au_int_citypairs` | International scheduled flights and seat capacity by airline, route and city pair | 56,278 × 14 | Jan 2016–Aug 2025 |
-| `au_int_routes` | International city-pair passenger movements | 18,850 × 7 | Jan 2016–Aug 2025 |
+| `au_dom_routes` | Monthly traffic on selected major domestic routes, both directions combined, including route distance | 8,595 × 10 | Jan 2016–Sep 2025 |
+| `au_int_airlines` | Monthly inbound and outbound passenger, flight and seat counts by airline and country of service | 11,179 × 10 | Jan 2016–Aug 2025 |
+| `au_int_citypairs` | International scheduled flights, seat capacity and stops by airline, route, city pair and direction | 56,278 × 14 | Jan 2016–Aug 2025 |
+| `au_int_routes` | Monthly international city-pair passenger, freight and mail movements by direction | 18,850 × 11 | Jan 2016–Dec 2025 |
 
-## Example
+## Exploring the data
 
 ``` r
 
@@ -31,24 +38,50 @@ library(auflights)
 library(dplyr)
 library(ggplot2)
 
-au_dom_routes |>
-  filter(origin_city == "Sydney" | dest_city == "Sydney", year >= 2019) |>
-  group_by(year, month) |>
-  summarise(passengers = sum(n_passengers, na.rm = TRUE), .groups = "drop") |>
-  mutate(date = as.Date(sprintf("%04d-%02d-01", year, month))) |>
-  ggplot(aes(date, passengers)) +
-  geom_line() +
-  labs(title = "Reported passenger movements on top Sydney routes",
-       x = NULL, y = "Passengers")
+theme_set(theme_minimal(base_size = 12) +
+  theme(aspect.ratio = 1,
+        panel.grid.minor = element_blank(),
+        plot.title.position = "plot"))
 ```
 
-## Example: international inbound passengers by country
+### Domestic aviation
+
+Monthly passenger movements across reported domestic routes illustrate
+seasonal variation, the disruption caused by COVID-19 and the subsequent
+recovery.
 
 ``` r
 
-library(auflights)
-library(dplyr)
-library(ggplot2)
+au_dom_routes |>
+  filter(!is.na(n_passengers)) |>
+  summarise(passengers = sum(n_passengers), .by = c(year, month)) |>
+  mutate(date = as.Date(sprintf("%04d-%02d-01", year, month))) |>
+  ggplot(aes(date, passengers / 1e6)) +
+  geom_line(colour = "#287A9B", linewidth = 0.8) +
+  labs(title = "Domestic passenger traffic",
+       x = NULL, y = "Monthly passengers (millions)")
+```
+
+![](reference/figures/README-domestic-traffic-1.png)
+
+[Explore Australian domestic
+aviation](https://numbats.github.io/auflights/articles/domestic-aviation.html)
+for further analysis of route rankings, seat utilisation and
+seasonality.
+
+### International aviation
+
+The international aviation datasets provide insights into passenger
+movements, airline activity, flight frequency, seat capacity and freight
+transportation. The following example uses `au_int_airlines` to identify
+the ten leading countries of service by total inbound passenger
+movements across the available period.
+
+For further examples and visualisations, see the [International aviation
+vignette](https://numbats.github.io/auflights/articles/international_aviation.html).
+
+``` r
+
 
 in_passengers <- au_int_airlines |>
   group_by(country) |>
@@ -71,17 +104,42 @@ kableExtra::kable(in_passengers)
 | Japan                |  5528996 |
 | Thailand             |  5424765 |
 
-## Reproducibility and updates
+The ten busiest international airlines in 2024 are ranked by reported
+inbound and outbound passenger movements combined.
 
-Original workbooks are in `data-raw/original/`, cleaning scripts and CSV
-snapshots in `data-raw/`, and bundled R data in `data/`. The package is
-a fixed teaching snapshot, not a live API. New releases can be obtained
-from [BITRE](https://www.bitre.gov.au/).
+``` r
+
+au_int_airlines |>
+  filter(year == 2024,
+         !is.na(n_passengers_in) | !is.na(n_passengers_out)) |>
+  summarise(passengers = sum(n_passengers_in, n_passengers_out,
+                             na.rm = TRUE), .by = airline) |>
+  slice_max(passengers, n = 10, with_ties = FALSE) |>
+  ggplot(aes(passengers / 1e6, reorder(airline, passengers))) +
+  geom_col(fill = "#287A9B") +
+  labs(title = "Busiest international airlines in 2024",
+       x = "Annual passengers (millions)", y = NULL)
+```
+
+![](reference/figures/README-international-airlines-1.png)
+
+[Explore Australian international
+aviation](https://numbats.github.io/auflights/articles/international_aviation.html)
+for further analysis of regional connectivity, service patterns and
+freight traffic.
+
+## Data source and reproducibility
+
+Data are sourced from the [Bureau of Infrastructure and Transport
+Research Economics (BITRE)](https://www.bitre.gov.au/). Original
+workbooks, cleaning scripts and cleaned CSV snapshots are available in
+`data-raw/`, with bundled R datasets in `data/`.
 
 ## Contributions
 
-Feel free to open issues or pull requests. Feedback and extensions are
-always welcome!
+Feedback, bug reports and contributions are welcome via [GitHub
+issues](https://github.com/numbats/auflights/issues) and [pull
+requests](https://github.com/numbats/auflights/pulls).
 
 # Package index
 

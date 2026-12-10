@@ -44,6 +44,7 @@
     <li><a class="dropdown-item" href="articles/international_aviation.html">International aviation</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -64,17 +65,16 @@
 </h1>
 </div>
 <!-- README.md is generated from README.Rmd. Please edit that file -->
-<div class="section level2">
-<h2 id="auflights">auflights<a class="anchor" aria-label="anchor" href="#auflights"></a>
-</h2>
-<p>Australian aviation data for teaching, exploratory analysis and visualisation. The package contains four historical datasets derived from BITRE workbooks.</p>
-</div>
+<p><strong>auflights</strong> provides historical Australian domestic and international aviation data for teaching, exploratory data analysis and visualisation. The package contains four tidy datasets derived from the Bureau of Infrastructure and Transport Research Economics (BITRE), covering passenger traffic, flights, seat capacity and freight movements.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
+<p>Install the development version from GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"numbats/auflights"</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/numbats/auflights" class="external-link">auflights</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"numbats/auflights"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/numbats/auflights" class="external-link">auflights</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="included-datasets">Included datasets<a class="anchor" aria-label="anchor" href="#included-datasets"></a>
@@ -89,63 +89,72 @@
 <thead><tr>
 <th>Dataset</th>
 <th>Description</th>
-<th>Rows × columns (cleaned CSV)</th>
+<th>Rows × columns</th>
 <th>Period</th>
 </tr></thead>
 <tbody>
 <tr>
 <td><code>au_dom_routes</code></td>
-<td>Monthly top domestic city-pair traffic, both directions combined</td>
-<td>8,595 × 9</td>
+<td>Monthly traffic on selected major domestic routes, both directions combined, including route distance</td>
+<td>8,595 × 10</td>
 <td>Jan 2016–Sep 2025</td>
 </tr>
 <tr>
 <td><code>au_int_airlines</code></td>
-<td>Monthly international traffic by airline and country of service</td>
-<td>11,179 × 9</td>
+<td>Monthly inbound and outbound passenger, flight and seat counts by airline and country of service</td>
+<td>11,179 × 10</td>
 <td>Jan 2016–Aug 2025</td>
 </tr>
 <tr>
 <td><code>au_int_citypairs</code></td>
-<td>International scheduled flights and seat capacity by airline, route and city pair</td>
+<td>International scheduled flights, seat capacity and stops by airline, route, city pair and direction</td>
 <td>56,278 × 14</td>
 <td>Jan 2016–Aug 2025</td>
 </tr>
 <tr>
 <td><code>au_int_routes</code></td>
-<td>International city-pair passenger movements</td>
-<td>18,850 × 7</td>
-<td>Jan 2016–Aug 2025</td>
+<td>Monthly international city-pair passenger, freight and mail movements by direction</td>
+<td>18,850 × 11</td>
+<td>Jan 2016–Dec 2025</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
-</h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/numbats/auflights" class="external-link">auflights</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">au_dom_routes</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">origin_city</span> <span class="op">==</span> <span class="st">"Sydney"</span> <span class="op">|</span> <span class="va">dest_city</span> <span class="op">==</span> <span class="st">"Sydney"</span>, <span class="va">year</span> <span class="op">&gt;=</span> <span class="fl">2019</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">month</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>passengers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n_passengers</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%04d-%02d-01"</span>, <span class="va">year</span>, <span class="va">month</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">passengers</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Reported passenger movements on top Sydney routes"</span>,</span>
-<span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Passengers"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="example-international-inbound-passengers-by-country">Example: international inbound passengers by country<a class="anchor" aria-label="anchor" href="#example-international-inbound-passengers-by-country"></a>
+<h2 id="exploring-the-data">Exploring the data<a class="anchor" aria-label="anchor" href="#exploring-the-data"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/numbats/auflights" class="external-link">auflights</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html" class="external-link">theme_set</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>aspect.ratio <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>        panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>        plot.title.position <span class="op">=</span> <span class="st">"plot"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="domestic-aviation">Domestic aviation<a class="anchor" aria-label="anchor" href="#domestic-aviation"></a>
+</h3>
+<p>Monthly passenger movements across reported domestic routes illustrate seasonal variation, the disruption caused by COVID-19 and the subsequent recovery.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">au_dom_routes</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">n_passengers</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>passengers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n_passengers</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">month</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%04d-%02d-01"</span>, <span class="va">year</span>, <span class="va">month</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">passengers</span> <span class="op">/</span> <span class="fl">1e6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#287A9B"</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Domestic passenger traffic"</span>,</span>
+<span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Monthly passengers (millions)"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-domestic-traffic-1.png" style="width:100.0%"></p>
+<p><a href="https://numbats.github.io/auflights/articles/domestic-aviation.html">Explore Australian domestic aviation</a> for further analysis of route rankings, seat utilisation and seasonality.</p>
+</div>
+<div class="section level3">
+<h3 id="international-aviation">International aviation<a class="anchor" aria-label="anchor" href="#international-aviation"></a>
+</h3>
+<p>The international aviation datasets provide insights into passenger movements, airline activity, flight frequency, seat capacity and freight transportation. The following example uses <code>au_int_airlines</code> to identify the ten leading countries of service by total inbound passenger movements across the available period.</p>
+<p>For further examples and visualisations, see the <a href="https://numbats.github.io/auflights/articles/international_aviation.html">International aviation vignette</a>.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
 <span><span class="va">in_passengers</span> <span class="op">&lt;-</span> <span class="va">au_int_airlines</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">country</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>inbound <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n_passengers_in</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -200,16 +209,31 @@
 </tr>
 </tbody>
 </table>
+<p>The ten busiest international airlines in 2024 are ranked by reported inbound and outbound passenger movements combined.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">au_int_airlines</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">==</span> <span class="fl">2024</span>,</span>
+<span>         <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">n_passengers_in</span><span class="op">)</span> <span class="op">|</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">n_passengers_out</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>passengers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n_passengers_in</span>, <span class="va">n_passengers_out</span>,</span>
+<span>                             na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">airline</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">passengers</span>, n <span class="op">=</span> <span class="fl">10</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">passengers</span> <span class="op">/</span> <span class="fl">1e6</span>, <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">airline</span>, <span class="va">passengers</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#287A9B"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Busiest international airlines in 2024"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"Annual passengers (millions)"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-international-airlines-1.png" style="width:100.0%"></p>
+<p><a href="https://numbats.github.io/auflights/articles/international_aviation.html">Explore Australian international aviation</a> for further analysis of regional connectivity, service patterns and freight traffic.</p>
+</div>
 </div>
 <div class="section level2">
-<h2 id="reproducibility-and-updates">Reproducibility and updates<a class="anchor" aria-label="anchor" href="#reproducibility-and-updates"></a>
+<h2 id="data-source-and-reproducibility">Data source and reproducibility<a class="anchor" aria-label="anchor" href="#data-source-and-reproducibility"></a>
 </h2>
-<p>Original workbooks are in <code>data-raw/original/</code>, cleaning scripts and CSV snapshots in <code>data-raw/</code>, and bundled R data in <code>data/</code>. The package is a fixed teaching snapshot, not a live API. New releases can be obtained from <a href="https://www.bitre.gov.au/" class="external-link">BITRE</a>.</p>
+<p>Data are sourced from the <a href="https://www.bitre.gov.au/" class="external-link">Bureau of Infrastructure and Transport Research Economics (BITRE)</a>. Original workbooks, cleaning scripts and cleaned CSV snapshots are available in <code>data-raw/</code>, with bundled R datasets in <code>data/</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="contributions">Contributions<a class="anchor" aria-label="anchor" href="#contributions"></a>
 </h2>
-<p>Feel free to open issues or pull requests. Feedback and extensions are always welcome!</p>
+<p>Feedback, bug reports and contributions are welcome via <a href="https://github.com/numbats/auflights/issues" class="external-link">GitHub issues</a> and <a href="https://github.com/numbats/auflights/pulls" class="external-link">pull requests</a>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
