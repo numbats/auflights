@@ -84,7 +84,7 @@ downloaded from:
 
 ## See also
 
-[au_int_routes](https://tinarj.github.io/auflights/reference/au_int_routes.md)
+[au_int_routes](https://numbats.github.io/auflights/reference/au_int_routes.md)
 for passenger movements by international city pair.
 
 ## Examples

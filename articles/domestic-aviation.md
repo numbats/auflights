@@ -23,7 +23,8 @@ library(scales)
 
 theme_set(
   theme_minimal(base_size = 12) +
-    theme(panel.grid.minor = element_blank(),
+    theme(aspect.ratio = 1,
+          panel.grid.minor = element_blank(),
           legend.position = "bottom",
           plot.title.position = "plot")
 )

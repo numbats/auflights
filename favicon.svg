@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 600 692.820323"
+   width="600"
+   height="692.820323"
+   version="1.1"
+   id="svg27"
+   sodipodi:docname="auflights-editable.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs27" />
+  <sodipodi:namedview
+     id="namedview27"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.73183396"
+     inkscape:cx="276.70211"
+     inkscape:cy="338.87468"
+     inkscape:window-width="1424"
+     inkscape:window-height="697"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg27" />
+  <title
+     id="title1">auflights — Australian aviation</title>
+  <g
+     id="hex-background">
+    <polygon
+       points="300,0 600,173.205081 600,519.615242 300,692.820323 0,519.615242 0,173.205081"
+       fill="#173C50"
+       id="polygon1" />
+    <polygon
+       points="300,18.475209 584,182.442686 584,510.377638 300,674.345114 16,510.377638 16,182.442686"
+       fill="#F7E9D2"
+       id="polygon2" />
+  </g>
+  <g
+     id="sky"
+     fill="#A8D8D4">
+    <path
+       d="M300 36 569 191 569 355 31 355 31 191Z"
+       id="path2" />
+  </g>
+  <g
+     id="sun"
+     transform="translate(43.725766,13.664302)">
+    <circle
+       cx="444"
+       cy="221"
+       r="66"
+       fill="#f4b45d"
+       id="circle2" />
+  </g>
+  <g
+     id="flight-trail"
+     fill="none"
+     stroke="#fff8e9"
+     stroke-width="5"
+     stroke-linecap="round"
+     stroke-dasharray="8, 13"
+     transform="translate(102.48226,46.458626)">
+    <path
+       d="M 70,285 Q 155,170 327,191"
+       id="path3" />
+  </g>
+  <g
+     id="airplane"
+     transform="rotate(-24,871.80326,-718.87362)">
+    <path
+       d="m -65,0 -26,-28 h 15 l 33,20 H 2 l -23,-50 h 17 l 44,50 h 48 q 23,8 0,17 H 40 L -4,59 H -21 L 2,9 H -43 L -76,29 H -91 L -65,9 Z"
+       fill="#173c50"
+       id="path4" />
+    <path
+       d="M 48,-3 H 82"
+       stroke="#f7e9d2"
+       stroke-width="3"
+       stroke-linecap="round"
+       id="path5" />
+  </g>
+  <g
+     id="ground">
+    <path
+       d="M31 467 Q180 429 300 468 T569 456 L569 501 300 656 31 501Z"
+       fill="#E7C9A0"
+       id="path6" />
+  </g>
+  <g
+     id="traveller-legs"
+     stroke="#173c50"
+     stroke-width="24"
+     stroke-linecap="round"
+     fill="none"
+     transform="translate(-83.352241,-17.763592)">
+    <path
+       d="m 244,452 -7,51 -19,37"
+       id="path7" />
+    <path
+       d="m 278,451 15,48 14,37"
+       id="path8" />
+  </g>
+  <g
+     id="shoes"
+     fill="#173c50"
+     transform="translate(-77.88652,-9.5650112)">
+    <path
+       d="m 208,532 q 15,-3 22,10 l -1,10 h -42 q -5,-10 21,-20 z"
+       id="path9" />
+    <path
+       d="m 298,532 q 16,-4 23,9 l 20,5 v 7 h -42 z"
+       id="path10" />
+  </g>
+  <g
+     id="hair"
+     fill="#503b37"
+     transform="translate(-81.985814,-8.1985815)">
+    <path
+       d="m 218,330 q -23,-47 4,-78 29,-28 64,-2 21,20 8,61 l 7,49 q -38,21 -90,-4 z"
+       id="path11" />
+  </g>
+  <g
+     id="body"
+     transform="matrix(0.82020656,0,0,0.82020656,-35.106839,47.71718)">
+    <path
+       d="m 235,328 q 25,-12 47,3 20,19 18,56 l -8,76 h -67 l -9,-78 q -5,-39 19,-57 z"
+       fill="#d86b51"
+       id="path12" />
+    <path
+       d="m 248,318 v 19 q 15,11 27,-5 l -2,-21"
+       fill="#c98660"
+       id="path13" />
+  </g>
+  <g
+     id="face"
+     transform="matrix(0.90981853,0,0,1,-50.651707,-19.130021)">
+    <path
+       d="m 232,269 q 20,-23 47,-5 l 11,22 12,10 -11,5 q -3,22 -21,24 -28,-4 -38,-27 z"
+       fill="#e9ae83"
+       id="path14" />
+    <path
+       d="m 233,291 q -13,-12 -1,-25 17,-20 48,-5 l -13,13 -22,6 -3,23 z"
+       fill="#503b37"
+       id="path15" />
+    <circle
+       cx="281"
+       cy="287"
+       r="2.8"
+       fill="#173c50"
+       id="circle15" />
+    <path
+       d="m 282,307 q 6,2 10,-2"
+       fill="none"
+       stroke="#9c5545"
+       stroke-width="2"
+       id="path16" />
+  </g>
+  <g
+     id="hat"
+     transform="translate(-81.985815,-12.297872)">
+    <path
+       d="m 216,263 q 1,-38 34,-43 33,-1 43,32 z"
+       fill="#f4b45d"
+       id="path17" />
+    <path
+       d="m 218,249 72,-8 3,12 -77,8 z"
+       fill="#173c50"
+       id="path18" />
+    <ellipse
+       cx="255"
+       cy="259"
+       rx="65"
+       ry="10"
+       transform="rotate(-9,255,259)"
+       fill="#f4b45d"
+       id="ellipse18" />
+  </g>
+  <g
+     id="backpack"
+     transform="matrix(1.0136819,0,0,1.0136819,-61.640396,-26.516905)">
+    <path
+       d="m 220,344 q -38,-9 -46,26 l 1,59 q 18,17 47,2 l 9,-62 z"
+       fill="#277e82"
+       stroke="#173c50"
+       stroke-width="4"
+       id="path19" />
+    <path
+       d="m 183,396 q 15,-7 35,1 l -1,28 h -34 z"
+       fill="#a8d8d4"
+       id="path20" />
+    <path
+       d="m 223,347 q 26,12 16,48"
+       fill="none"
+       stroke="#173c50"
+       stroke-width="8"
+       id="path21" />
+  </g>
+  <g
+     id="arm"
+     transform="translate(-94.283683,-23.229313)">
+    <path
+       d="m 281,351 q 16,0 20,18 l 9,31 41,14"
+       fill="none"
+       stroke="#e9ae83"
+       stroke-width="17"
+       stroke-linecap="round"
+       id="path22" />
+    <path
+       d="m 281,344 q 22,3 25,25 l -17,10 -16,-21 z"
+       fill="#d86b51"
+       id="path23" />
+  </g>
+  <g
+     id="suitcase"
+     transform="translate(-92.917252,-28.695034)">
+    <path
+       d="m 350,414 v 48 m 28,-48 v 48 m -28,-48 h 28"
+       stroke="#173c50"
+       stroke-width="6"
+       fill="none"
+       stroke-linejoin="round"
+       id="path24" />
+    <rect
+       x="333"
+       y="450"
+       width="65"
+       height="90"
+       rx="10"
+       fill="#277e82"
+       stroke="#173c50"
+       stroke-width="4"
+       id="rect24" />
+    <path
+       d="m 351,466 v 58 m 14,-58 v 58 m 14,-58 v 58"
+       stroke="#a8d8d4"
+       stroke-width="4"
+       stroke-linecap="round"
+       id="path25" />
+    <circle
+       cx="347"
+       cy="544"
+       r="6"
+       fill="#173c50"
+       id="circle25" />
+    <circle
+       cx="385"
+       cy="544"
+       r="6"
+       fill="#173c50"
+       id="circle26" />
+  </g>
+  <g
+     id="package-name"
+     transform="matrix(0.93462528,0,0,0.93462528,7.3321813,22.300359)">
+    <text
+       x="300"
+       y="140"
+       text-anchor="middle"
+       font-family="'DejaVu Sans', sans-serif"
+       font-weight="bold"
+       font-size="65px"
+       letter-spacing="-3"
+       fill="#173c50"
+       id="text26">auflights</text>
+  </g>
+  <g
+     id="subtitle">
+    <text
+       x="300"
+       y="592"
+       text-anchor="middle"
+       font-family="DejaVu Sans, sans-serif"
+       font-weight="bold"
+       font-size="14"
+       letter-spacing="2"
+       fill="#173C50"
+       id="text27">AUSTRALIAN AVIATION</text>
+  </g>
+</svg>
