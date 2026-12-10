@@ -97,3 +97,9 @@ always welcome!
 - [`au_int_routes`](https://tinarj.github.io/auflights/reference/au_int_routes.md)
   : International airline city-pair passengers to and from Australia
 
+# Articles
+
+### All vignettes
+
+- [Exploring Australian domestic
+  aviation](https://tinarj.github.io/auflights/articles/domestic-aviation.md):
